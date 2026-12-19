@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Pink Edit</title>
-<meta name="claude:search" content="A pink, elegant beauty website with step-by-step makeup tutorials for looks like dewy skin, a full beat, soft glam, no-makeup makeup, a smoky eye and a classic red lip. Each step names the product to use, and a filterable beauty catalog shows where to buy every product, with gentler clean picks marked. Styled like a luxury beauty magazine in every shade of pink.">
+<meta name="claude:search" content="A pink, elegant beauty website with step-by-step makeup tutorials for looks like dewy skin, a full beat, soft glam, no-makeup makeup, a smoky eye and a classic red lip. Each step names the product to use, and a filterable beauty catalog shows where to buy every product, with gentler clean picks marked. Visitors create a free account to save favorite products and check off steps as they go. Styled like a luxury beauty magazine in every shade of pink.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
@@ -35,10 +35,12 @@ nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);fl
 nav ul{display:flex;gap:clamp(12px,2.4vw,28px);list-style:none;margin:0;padding:0;flex-wrap:wrap}
 nav ul a{color:var(--ink);text-decoration:none;font-weight:400;font-size:15px;padding:10px 2px;display:inline-block}
 nav ul a:hover{color:var(--hot)}
+.acct{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--soft)}.acct:empty{display:none}.acct b{font-weight:400;color:var(--berry)}.acct button{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--petal);background:var(--card);color:var(--berry)}
 </style>
 <nav><div class="wrap">
 <a class="logo" href="#top"><i>the</i>Pink Edit</a>
 <ul><li><a href="#looks">Looks</a></li><li><a href="#catalog">Catalog</a></li><li><a href="#clean">Clean beauty</a></li><li><a href="#faves">My faves</a></li></ul>
+<div id="acct" class="acct"></div>
 </div></nav>
 
 <style>
@@ -84,6 +86,9 @@ ol.steps li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0
 ol.steps li::before{content:counter(s);width:44px;height:44px;border-radius:50%;background:var(--blush);color:var(--hot);display:grid;place-items:center;font-family:"Cormorant Garamond",serif;font-size:22px;font-weight:600}
 ol.steps h4{margin:0 0 4px;font-weight:500;font-size:17px;color:var(--ink)}
 ol.steps p{margin:0;color:var(--soft)}
+.done{display:inline-flex;align-items:center;gap:8px;margin-top:10px;font-size:14px;color:var(--soft);min-height:36px;cursor:pointer}.done input{width:20px;height:20px;accent-color:#d93d7f}
+ol.steps li.is-done h4{color:var(--soft);text-decoration:line-through;text-decoration-color:var(--rose)}
+.prog{display:flex;align-items:center;gap:12px;margin:0 0 6px;font-size:14px;color:var(--soft)}.bar{flex:1;height:8px;border-radius:9px;background:var(--blush);overflow:hidden}.bar i{display:block;height:100%;background:var(--hot);border-radius:9px;transition:width .3s}
 .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .chip{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 14px;border-radius:999px;background:var(--card);border:1px solid var(--petal);color:var(--berry);font-size:14px;font-weight:400}
 .chip:hover{border-color:var(--hot)}
@@ -183,6 +188,39 @@ ol.steps p{margin:0;color:var(--soft)}
 <div class="head"><div><h2>My faves</h2><p>Tap the heart on any product and it lands here — your personal shopping list.</p></div></div>
 <div class="grid" id="favgrid"></div>
 </div></section>
+
+
+<style>
+.gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:linear-gradient(160deg,color-mix(in srgb,var(--blush) 86%,transparent),color-mix(in srgb,var(--petal) 92%,transparent));backdrop-filter:blur(14px);overflow-y:auto}
+.gate[hidden]{display:none}
+.gcard{width:min(440px,100%);background:var(--card);border-radius:30px;padding:clamp(24px,4vw,40px);box-shadow:0 40px 80px -40px rgba(190,40,110,.5)}
+.gcard img{width:100%;border-radius:20px;display:block;margin-bottom:20px;aspect-ratio:16/10;object-fit:cover}
+.gcard h2{font-size:clamp(32px,5vw,42px)}
+.gcard .script{font-size:28px;display:block;margin:2px 0 14px}
+.gcard p{color:var(--soft);margin:0 0 18px}
+.gtabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--blush);border-radius:999px;padding:5px;margin-bottom:18px}
+.gtabs button{min-height:42px;border:0;border-radius:999px;background:transparent;color:var(--berry);font-weight:400}
+.gtabs button[aria-pressed=true]{background:var(--card);box-shadow:0 4px 12px -6px rgba(190,40,110,.4)}
+.gcard label{display:block;font-size:14px;color:var(--soft);margin:0 0 12px}
+.gcard input{display:block;width:100%;margin-top:6px;min-height:48px;border-radius:14px;border:1px solid var(--petal);background:var(--bg);color:var(--ink);padding:0 14px;font:16px Jost,sans-serif}
+.gcard .btn{width:100%;justify-content:center;margin-top:8px;cursor:pointer}
+.gerr{color:var(--hot);font-size:14px;min-height:20px;margin:6px 0 0}
+.gnote{font-size:13px;color:var(--soft);text-align:center;margin:14px 0 0}
+</style>
+<div class="gate" id="gate" hidden>
+<form class="gcard" id="gform" novalidate>
+<img src="img/hero.jpg" alt="">
+<h2 id="gtitle">Join The Pink Edit</h2><span class="script">your beauty, saved</span>
+<p>Create a free account to save your favorite products and check off steps as you learn each look.</p>
+<div class="gtabs"><button type="button" id="gsignup" aria-pressed="true">Create account</button><button type="button" id="glogin" aria-pressed="false">Sign in</button></div>
+<label id="gnamewrap">Your name<input id="gname" autocomplete="name" maxlength="60"></label>
+<label>Email<input id="gemail" type="email" autocomplete="email" required></label>
+<label>Password<input id="gpass" type="password" autocomplete="new-password" minlength="8" required></label>
+<button class="btn" id="gsubmit" type="submit">Create my account</button>
+<p class="gerr" id="gerr" role="alert"></p>
+<p class="gnote">Always free. No credit card, ever.</p>
+</form>
+</div>
 
 <style>
 footer{background:var(--petal);text-align:center;padding:44px 16px}
@@ -328,8 +366,11 @@ tip:'Blot the inside of your lips with a folded tissue after the second layer so
 
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let faves=[];try{faves=JSON.parse(localStorage.getItem('pinkedit-faves')||'[]')}catch(e){}
-const saveF=()=>{try{localStorage.setItem('pinkedit-faves',JSON.stringify(faves))}catch(e){}};
+let faves=[],done={},mode='local',user=null,saveT;
+try{faves=JSON.parse(localStorage.getItem('pinkedit-faves')||'[]');done=JSON.parse(localStorage.getItem('pinkedit-done')||'{}')}catch(e){}
+const saveF=()=>{
+if(mode==='cloud'){clearTimeout(saveT);saveT=setTimeout(()=>fetch('/api/data',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({faves,done,look:cur})}).catch(()=>{}),400)}
+else{try{localStorage.setItem('pinkedit-faves',JSON.stringify(faves));localStorage.setItem('pinkedit-done',JSON.stringify(done))}catch(e){}}};
 let cur='dewy';try{cur=localStorage.getItem('pinkedit-look')||'dewy'}catch(e){}
 if(!L.find(l=>l.id===cur))cur='dewy';
 let cat='All';
@@ -343,7 +384,7 @@ $('look').innerHTML=`<div class="look" role="tabpanel" aria-labelledby="tab-${l.
 <div class="lcard"><h3>${l.name}</h3><span class="script">${l.script}</span><p>${l.about}</p>
 <dl class="meta"><div><dt>Time</dt><dd>${l.time}</dd></div><div><dt>Skill</dt><dd>${l.level}</dd></div><div><dt>Finish</dt><dd>${l.finish}</dd></div></dl>
 <div class="swatches" aria-hidden="true">${l.sw.map(c=>`<span style="background:${c}"></span>`).join('')}</div></div>
-<div><ol class="steps">${l.steps.map(([t,d,ps])=>`<li><div><h4>${t}</h4><p>${d}</p><div class="chips">${ps.map(chip).join('')}</div></div></li>`).join('')}</ol>
+<div>${(()=>{const n=(done[l.id]||[]).length;return `<div class="prog"><span>${n} of ${l.steps.length} steps done</span><span class="bar"><i style="width:${Math.round(n/l.steps.length*100)}%"></i></span></div>`})()}<ol class="steps">${l.steps.map(([t,d,ps],i)=>{const on=(done[l.id]||[]).includes(i);return `<li class="${on?'is-done':''}"><div><h4>${t}</h4><p>${d}</p><div class="chips">${ps.map(chip).join('')}</div><label class="done"><input type="checkbox" data-step="${i}" ${on?'checked':''}> Done</label></div></li>`}).join('')}</ol>
 <div class="tip"><strong>Pro tip:</strong> ${l.tip}</div></div></div>`}
 
 function card(p){
@@ -372,9 +413,27 @@ else if(t.dataset.go){const id=t.dataset.go;cat='All';$('q').value='';$('cleanOn
 const el=$('p-'+id);if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1800)}}
 });
 $('tabs').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const i=L.findIndex(l=>l.id===cur),n=L[(i+(e.key==='ArrowRight'?1:L.length-1))%L.length];cur=n.id;drawTabs();drawLook();$('tab-'+cur).focus()});
+$('look').addEventListener('change',e=>{const s=e.target.dataset.step;if(s==null)return;const i=+s,a=new Set(done[cur]||[]);e.target.checked?a.add(i):a.delete(i);done[cur]=[...a].sort((x,y)=>x-y);saveF();drawLook()});
 $('q').addEventListener('input',drawGrid);$('cleanOnly').addEventListener('change',drawGrid);
 addEventListener('claude:export',e=>e.detail.setRows('#grid',list().map(p=>({Brand:p.brand,Product:p.name,Category:p.cat,'Clean pick':p.clean?'Yes':'',Why:p.why,'Where to buy':p.where.map(([n,f])=>n+': '+f(p.brand+' '+p.name)).join(' · ')}))));
 drawTabs();drawLook();drawFilters();drawGrid();drawFaves();
+
+let signup=true;
+function setTab(s){signup=s;$('gsignup').setAttribute('aria-pressed',s);$('glogin').setAttribute('aria-pressed',!s);$('gnamewrap').hidden=!s;
+$('gtitle').textContent=s?'Join The Pink Edit':'Welcome back';$('gsubmit').textContent=s?'Create my account':'Sign in';$('gpass').autocomplete=s?'new-password':'current-password';$('gerr').textContent=''}
+$('gsignup').addEventListener('click',()=>setTab(true));$('glogin').addEventListener('click',()=>setTab(false));
+function drawAcct(){$('acct').innerHTML=user?`<span>Hi, <b>${esc(user.name)}</b></span><button type="button" id="signout">Sign out</button>`:'';
+if(user)$('signout').addEventListener('click',async()=>{await fetch('/api/auth',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'logout'})}).catch(()=>{});location.reload()})}
+async function loadData(){const r=await fetch('/api/data');if(!r.ok)return;const d=await r.json();faves=d.faves||[];done=d.done||{};if(d.look&&L.find(x=>x.id===d.look))cur=d.look;drawTabs();drawLook();drawGrid();drawFaves()}
+function enter(u){user=u;mode='cloud';$('gate').hidden=true;document.body.style.overflow='';drawAcct();loadData()}
+$('gform').addEventListener('submit',async e=>{e.preventDefault();const b=$('gsubmit');b.disabled=true;$('gerr').textContent='';
+try{const r=await fetch('/api/auth',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:signup?'signup':'login',name:$('gname').value,email:$('gemail').value,password:$('gpass').value})});
+const j=await r.json().catch(()=>({}));if(r.ok){$('gpass').value='';enter(j)}else $('gerr').textContent=j.error||'Something went wrong. Please try again.'}
+catch(err){$('gerr').textContent='Can\'t reach the server. Check your connection and try again.'}b.disabled=false});
+(async()=>{try{const r=await fetch('/api/auth',{headers:{Accept:'application/json'}});
+if(r.status===401){$('gate').hidden=false;document.body.style.overflow='hidden';return}
+if(r.ok&&(r.headers.get('content-type')||'').includes('json')){enter(await r.json());return}}catch(e){}
+mode='local'})();
 }
 </script>
 </body>

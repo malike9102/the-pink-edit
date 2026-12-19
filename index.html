@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Pink Edit</title>
-<meta name="claude:search" content="A pink, elegant beauty website with step-by-step makeup tutorials for looks like dewy skin, a full beat, soft glam, no-makeup makeup, a smoky eye and a classic red lip. Each step names the product to use, and a filterable beauty catalog shows where to buy every product, with gentler clean picks marked. Visitors can browse as a guest, or create a free account to save favorite products and check off steps as they go. Styled like a luxury beauty magazine in every shade of pink.">
+<meta name="claude:search" content="A pink, elegant beauty website with step-by-step makeup tutorials for looks like dewy skin, a full beat, soft glam, no-makeup makeup, a smoky eye and a classic red lip. Each step names the product to use, and a filterable beauty catalog shows where to buy every product, with gentler clean picks marked. Each look has a step-by-step guide and a popular YouTube video tutorial. Visitors can browse as a guest, or create a free account to save favorite products and check off steps as they go. Styled like a luxury beauty magazine in every shade of pink.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
@@ -86,6 +86,17 @@ ol.steps li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0
 ol.steps li::before{content:counter(s);width:44px;height:44px;border-radius:50%;background:var(--blush);color:var(--hot);display:grid;place-items:center;font-family:"Cormorant Garamond",serif;font-size:22px;font-weight:600}
 ol.steps h4{margin:0 0 4px;font-weight:500;font-size:17px;color:var(--ink)}
 ol.steps p{margin:0;color:var(--soft)}
+.vid{margin-top:26px;border-radius:24px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.vplay{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;padding:0;cursor:pointer;background:linear-gradient(150deg,var(--petal),var(--rose))}
+.vplay img{width:100%;height:100%;object-fit:cover;display:block}
+.vplay span{position:absolute;inset:0;margin:auto;width:72px;height:72px;border-radius:50%;background:rgba(217,61,127,.92);box-shadow:0 10px 30px rgba(120,10,60,.45);display:grid;place-items:center}
+.vplay span::after{content:'';margin-left:6px;border-left:22px solid #fff;border-top:14px solid transparent;border-bottom:14px solid transparent}
+.vplay:hover span{transform:scale(1.06)}
+.vid iframe{width:100%;aspect-ratio:16/9;border:0;display:block}
+.vmeta{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 18px}
+.vmeta b{display:block;font-weight:500;color:var(--ink)}.vmeta small{color:var(--soft);font-size:13px}
+.vmeta a{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--rose);color:var(--berry);text-decoration:none;font-size:14px;white-space:nowrap}
+.vlabel{font-family:"Cormorant Garamond",serif;font-size:26px;font-weight:600;color:var(--berry);margin:28px 0 0}
 .done{display:inline-flex;align-items:center;gap:8px;margin-top:10px;font-size:14px;color:var(--soft);min-height:36px;cursor:pointer}.done input{width:20px;height:20px;accent-color:#d93d7f}
 ol.steps li.is-done h4{color:var(--soft);text-decoration:line-through;text-decoration-color:var(--rose)}
 .prog{display:flex;align-items:center;gap:12px;margin:0 0 6px;font-size:14px;color:var(--soft)}.bar{flex:1;height:8px;border-radius:9px;background:var(--blush);overflow:hidden}.bar i{display:block;height:100%;background:var(--hot);border-radius:9px;transition:width .3s}
@@ -285,7 +296,7 @@ const IMG=Object.fromEntries(P.map(p=>[p.id,p.id]));
 const byId=Object.fromEntries(P.map(p=>[p.id,p]));
 
 const L=[
-{id:'dewy',name:'Dewy',script:'glass-skin glow',time:'20 min',level:'Easy',finish:'Glowy',sw:['#ffb3c7','#f4867e','#f9e8de','#f2a39a'],
+{id:'dewy',video:{id:'y46hvE9JAXo',title:'‘Clean girl’ makeup & hair tutorial',by:'Leah Halton',views:'10M'},name:'Dewy',script:'glass-skin glow',time:'20 min',level:'Easy',finish:'Glowy',sw:['#ffb3c7','#f4867e','#f9e8de','#f2a39a'],
 about:'Fresh, juicy, glowing skin that looks wet in the light. Cream products applied with brushes, melted together with a damp sponge, and powder only where you need it.',
 steps:[['Prep the glow','Cleanse, then press a dewy serum in with a damp sponge and let it sink in for a minute.',['dew','beautyblender']],
 ['Moisturize','Smooth on a fragrance-free moisturizer with a flat foundation brush so it goes on thin and even.',['lrp','facebrushes']],
@@ -300,7 +311,7 @@ steps:[['Prep the glow','Cleanse, then press a dewy serum in with a damp sponge 
 ['Glossy lip','Apply gloss with a lip brush to the center of your lips.',['gloss','lipbrush']],
 ['Mist to melt','Spray from arm\'s length to lock in the glow.',['sos']]],
 tip:'Keep your sponge damp, not wet — squeeze it out in a towel until it\'s soft and springy. A damp sponge blends; a soaked one wipes product away.'},
-{id:'fullbeat',name:'Full Beat',script:'camera-ready glam',time:'60 min',level:'Advanced',finish:'Flawless',sw:['#c99474','#c98a73','#1c1418','#c97f82'],
+{id:'fullbeat',video:{id:'vCJ6U7mQmYw',title:'Kylie Jenner’s Guide to Lips, Brows, Confidence',by:'Vogue',views:'46M'},name:'Full Beat',script:'camera-ready glam',time:'60 min',level:'Advanced',finish:'Flawless',sw:['#c99474','#c98a73','#1c1418','#c97f82'],
 about:'Full coverage, sculpted, lashes on, nothing out of place. Made for birthdays, events, photos and nights out.',
 steps:[['Prep and grip','Apply moisturizer and grip primer with a flat foundation brush, then let them set for a minute.',['lrp','grip','facebrushes']],
 ['Eyes first','Do eyes before foundation so fallout wipes away. Fluffy blending brush for the transition shade in the crease, a smaller crease brush to deepen the outer corner, a flat shader brush to pack shimmer on the lid.',['softglam','eyebrushes']],
@@ -317,7 +328,7 @@ steps:[['Prep and grip','Apply moisturizer and grip primer with a flat foundatio
 ['Lips','Line with Pillow Talk or lip liner of choice, then fill in with a lip brush using the same liner, and gloss on top.',['pillowtalk','gloss','lipbrush']],
 ['Lock it','Two to three mists of setting spray in an X and a T over your face.',['allnighter']]],
 tip:'Powder under the contour is the secret — it cleans up the bottom edge so the cheekbone looks sharper than any contour shade alone.'},
-{id:'softglam',name:'Soft Glam',script:'pretty and polished',time:'40 min',level:'Medium',finish:'Satin',sw:['#e8c2a6','#c98a73','#e8738f','#c97f82'],
+{id:'softglam',video:{id:'SbJeW5-rRRU',title:'Soft & Dewy Nude Pink Makeup Tutorial',by:'Shivangi Sharma',views:'8M'},name:'Soft Glam',script:'pretty and polished',time:'40 min',level:'Medium',finish:'Satin',sw:['#e8c2a6','#c98a73','#e8738f','#c97f82'],
 about:'Glam but soft — blended neutral eyes, flushed cheeks and a pink-nude lip. Dressed up without looking heavy.',
 steps:[['Prep','Apply moisturizer and primer with a flat foundation brush so makeup sits smooth.',['lrp','grip','facebrushes']],
 ['Blended eyes','Warm matte in the crease with a fluffy blending brush, soft shimmer on the lid with a flat shader brush, the same matte smudged under the lower lashes with a small pencil brush.',['softglam','eyebrushes']],
@@ -330,7 +341,7 @@ steps:[['Prep','Apply moisturizer and primer with a flat foundation brush so mak
 ['Brows','Fill gently with light strokes and brush through with the spoolie.',['browwiz']],
 ['Pink-nude lip','Line just slightly over your natural lip with Pillow Talk or lip liner of choice, fill in with a lip brush, then a touch of gloss in the center.',['pillowtalk','gloss','lipbrush']]],
 tip:'Keep everything in the same color family — warm browns, rose and pink — so it all looks soft and connected.'},
-{id:'nomakeup',name:'No-Makeup Makeup',script:'you, but better',time:'15 min',level:'Easy',finish:'Natural',sw:['#e8c2a6','#e8738f','#8a6a55','#e6a1a5'],
+{id:'nomakeup',video:{id:'L3mcbH2jPRk',title:'Alia Bhatt’s 10-Minute No Foundation Makeup Routine',by:'Allure',views:'14M'},name:'No-Makeup Makeup',script:'you, but better',time:'15 min',level:'Easy',finish:'Natural',sw:['#e8c2a6','#e8738f','#8a6a55','#e6a1a5'],
 about:'Skin that looks like skin, just rested and glowing. The everyday look — and the gentlest one for your skin.',
 steps:[['Skincare base','Smooth on a fragrance-free moisturizer with a flat foundation brush.',['lrp','facebrushes']],
 ['Tinted SPF','Buff the skin tint in with the foundation brush. It evens your skin and protects it at the same time.',['tint','facebrushes']],
@@ -342,7 +353,7 @@ steps:[['Skincare base','Smooth on a fragrance-free moisturizer with a flat foun
 ['Lashes','One coat of clean mascara.',['limitless']],
 ['Tinted balm','Apply tinted balm with a lip brush and you\'re done.',['lipbutter','lipbrush']]],
 tip:'Take a little of the blush onto a fluffy eye brush and sweep it over your lids — it makes the whole face look naturally flushed.'},
-{id:'smoky',name:'Smoky Eye',script:'sultry and smoldering',time:'35 min',level:'Medium',finish:'Dramatic',sw:['#231a1e','#c98a73','#ecc4a6','#c97f82'],
+{id:'smoky',video:{id:'dF_iBT4KgvM',title:'Smouldering Smokey Eye',by:'Maya Mia',views:'16M'},name:'Smoky Eye',script:'sultry and smoldering',time:'35 min',level:'Medium',finish:'Dramatic',sw:['#231a1e','#c98a73','#ecc4a6','#c97f82'],
 about:'Deep, smudged, smoldering eyes with a quiet nude lip. The perfect night-out look.',
 steps:[['Prime the lids','Brush a thin layer of concealer over the lids with a concealer brush so shadow sticks and stays.',['revealer','facebrushes']],
 ['Pencil base','Draw black pencil along the lash line and onto the outer lid. It doesn\'t need to be neat.',['kohl']],
@@ -356,7 +367,7 @@ steps:[['Prime the lids','Brush a thin layer of concealer over the lids with a c
 ['Set and sculpt','Bake under the eyes and under the cheekbones with a powder puff, wait a few minutes, then sweep off with a fluffy powder brush.',['bake','puff','facebrushes']],
 ['Keep the lip quiet','Pink-nude liner or lip liner of choice, and balm applied with a lip brush. Let the eyes do the talking.',['pillowtalk','lipbutter','lipbrush']]],
 tip:'Start smaller than you think. It\'s easy to add more darkness and hard to take it away.'},
-{id:'redlip',name:'Classic Red Lip',script:'timeless and bold',time:'25 min',level:'Medium',finish:'Classic',sw:['#b5122e','#1c1418','#e8c2a6','#f06a8f'],
+{id:'redlip',video:{id:'9aYM_dL-yOw',title:'The most beautiful tutorial with classic red lipstick',by:'Holly Kate',views:'70M'},name:'Classic Red Lip',script:'timeless and bold',time:'25 min',level:'Medium',finish:'Classic',sw:['#b5122e','#1c1418','#e8c2a6','#f06a8f'],
 about:'Flawless skin, a fine wing and a perfect red lip. Old Hollywood, always in style.',
 steps:[['Smooth lips','Wear a lip mask the night before, then wipe away any flakes with a soft washcloth in the morning.',['lipmask']],
 ['Even base','Foundation with a foundation brush and concealer with a concealer brush. Keep cheeks soft so the lip stands out.',['fenty','revealer','facebrushes']],
@@ -390,7 +401,9 @@ $('look').innerHTML=`<div class="look" role="tabpanel" aria-labelledby="tab-${l.
 <dl class="meta"><div><dt>Time</dt><dd>${l.time}</dd></div><div><dt>Skill</dt><dd>${l.level}</dd></div><div><dt>Finish</dt><dd>${l.finish}</dd></div></dl>
 <div class="swatches" aria-hidden="true">${l.sw.map(c=>`<span style="background:${c}"></span>`).join('')}</div></div>
 <div>${(()=>{const n=(done[l.id]||[]).length;return `<div class="prog"><span>${n} of ${l.steps.length} steps done</span><span class="bar"><i style="width:${Math.round(n/l.steps.length*100)}%"></i></span></div>`})()}<ol class="steps">${l.steps.map(([t,d,ps],i)=>{const on=(done[l.id]||[]).includes(i);return `<li class="${on?'is-done':''}"><div><h4>${t}</h4><p>${d}</p><div class="chips">${ps.map(chip).join('')}</div><label class="done"><input type="checkbox" data-step="${i}" ${on?'checked':''}> Done</label></div></li>`}).join('')}</ol>
-<div class="tip"><strong>Pro tip:</strong> ${l.tip}</div></div></div>`}
+<div class="tip"><strong>Pro tip:</strong> ${l.tip}</div>
+${l.video?`<h4 class="vlabel">Watch it done</h4><div class="vid" id="vid-${l.id}"><button type="button" class="vplay" data-vid="${l.video.id}" aria-label="Play ${esc(l.video.title)}"><img src="https://i.ytimg.com/vi/${l.video.id}/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span></span></button>
+<div class="vmeta"><div><b>${esc(l.video.title)}</b><small>${esc(l.video.by)} · ${l.video.views} views on YouTube</small></div><a href="https://www.youtube.com/watch?v=${l.video.id}" target="_blank" rel="noopener">Watch on YouTube</a></div></div>`:''}</div></div>`}
 
 function card(p){
 const on=faves.includes(p.id);
@@ -410,6 +423,7 @@ function drawFaves(){const r=faves.map(i=>byId[i]).filter(Boolean);
 $('favgrid').innerHTML=r.length?r.map(p=>card(p).replace(`id="p-${p.id}"`,'')).join(''):(mode==='guest'?'<div class="empty">Create a free account to save your faves here.</div>':'<div class="empty">No faves yet. Tap ♡ on any product in the catalog.</div>')}
 
 document.addEventListener('click',e=>{
+const vp=e.target.closest('[data-vid]');if(vp){const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+vp.dataset.vid+'?autoplay=1&rel=0';f.title='Video tutorial';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;vp.replaceWith(f);return}
 const t=e.target.closest('[data-look],[data-go],[data-cat],[data-fav]');if(!t)return;
 if(t.dataset.look){cur=t.dataset.look;try{localStorage.setItem('pinkedit-look',cur)}catch(e){}drawTabs();drawLook();$('tab-'+cur).focus()}
 else if(t.dataset.cat){cat=t.dataset.cat;drawFilters();drawGrid()}

@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Pink Edit</title>
+<meta name="claude:search" content="A pink, elegant beauty website with step-by-step makeup tutorials for looks like dewy skin, a full beat, soft glam, no-makeup makeup, a smoky eye and a classic red lip. Each step names the product to use, and a filterable beauty catalog shows where to buy every product, with gentler clean picks marked. Styled like a luxury beauty magazine in every shade of pink.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff6f9,#2a0a19);--card:light-dark(#ffffff,#3a1025);--blush:light-dark(#ffe3ec,#4a1430);--petal:light-dark(#fbc8d9,#6b1d44);--rose:light-dark(#f28db5,#f28db5);--hot:light-dark(#d93d7f,#ff7fb1);--berry:light-dark(#8e1d50,#ffc2d8);--ink:light-dark(#4a0f2b,#ffe9f1);--soft:light-dark(#8a4a68,#e6aac4);--line:light-dark(#f6cfdd,#5c1a3b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16.5px/1.6 Jost,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;margin:0;color:var(--berry)}
+h2{font-size:clamp(34px,5vw,50px)}
+.script{font-family:"Pinyon Script",cursive;color:var(--hot);font-weight:400}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+a{color:var(--hot)}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--hot);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.logo{font-family:"Cormorant Garamond",serif;font-size:26px;font-weight:600;color:var(--berry);text-decoration:none;margin-right:auto}
+.logo i{font-family:"Pinyon Script",cursive;font-style:normal;color:var(--hot);font-size:30px;margin-right:4px}
+nav ul{display:flex;gap:clamp(12px,2.4vw,28px);list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav ul a{color:var(--ink);text-decoration:none;font-weight:400;font-size:15px;padding:10px 2px;display:inline-block}
+nav ul a:hover{color:var(--hot)}
+</style>
+<nav><div class="wrap">
+<a class="logo" href="#top"><i>the</i>Pink Edit</a>
+<ul><li><a href="#looks">Looks</a></li><li><a href="#catalog">Catalog</a></li><li><a href="#clean">Clean beauty</a></li><li><a href="#faves">My faves</a></li></ul>
+</div></nav>
+
+<style>
+.hero{background:radial-gradient(120% 90% at 85% 20%,var(--petal),transparent 60%),linear-gradient(160deg,var(--blush),var(--bg) 70%);position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(46px,7vw,84px);font-weight:500}
+.hero .script{font-size:clamp(34px,5vw,54px);display:block;margin:6px 0 18px}
+.hero p{max-width:34em;color:var(--soft);font-size:17px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 26px;border-radius:999px;background:var(--hot);color:#fff;text-decoration:none;font-weight:400;letter-spacing:.02em;border:0;box-shadow:0 10px 26px -12px var(--hot)}
+.btn.ghost{background:transparent;color:var(--berry);border:1px solid var(--rose);box-shadow:none}
+.heroimg{width:100%;height:auto;display:block;border-radius:32px;box-shadow:0 40px 70px -40px rgba(190,40,110,.55)}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.heroimg{max-width:560px;margin:0 auto}}
+</style>
+<header class="hero band" id="top"><div class="wrap">
+<div>
+<h1>Every look, step&nbsp;by&nbsp;step</h1>
+<span class="script">every shade of pretty</span>
+<p>This is my beauty catalog — the looks I love, broken down one step at a time, with the exact products I'd reach for and where to buy them. Gentle, skin-friendly picks are marked so you can choose the healthiest option for you.</p>
+<div class="cta"><a class="btn" href="#looks">Start a look</a><a class="btn ghost" href="#catalog">Shop the catalog</a></div>
+</div>
+<img class="heroimg" src="img/hero.jpg" width="1000" height="860" alt="An open rose-gold compact on pink satin, its mirror reflecting a vanity with lit bulbs, beside a pink lipstick, a serum dropper and a makeup brush">
+</div></header>
+
+<style>
+.looks{background:var(--bg)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:26px}
+.head p{margin:8px 0 0;color:var(--soft);max-width:36em}
+.tabs{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x mandatory}
+.tab{flex:none;scroll-snap-align:start;min-height:46px;padding:0 20px;border-radius:999px;border:1px solid var(--petal);background:var(--card);color:var(--berry);font-weight:400;white-space:nowrap}
+.tab[aria-selected=true]{background:var(--hot);color:#fff;border-color:var(--hot)}
+.look{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:clamp(20px,4vw,48px);margin-top:26px}
+.lcard{background:linear-gradient(170deg,var(--petal),var(--blush));border-radius:28px;padding:clamp(22px,3vw,36px);align-self:start;position:sticky;top:90px}
+.lcard h3{font-size:clamp(34px,4vw,46px)}
+.lcard .script{font-size:30px;display:block;margin:2px 0 14px}
+.lcard p{margin:0 0 18px}
+.meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0}
+.meta div{background:color-mix(in srgb,var(--card) 70%,transparent);border-radius:16px;padding:10px 12px}
+.meta dt{font-size:13px;color:var(--soft)}.meta dd{margin:0;font-family:"Cormorant Garamond",serif;font-size:21px;font-weight:600;color:var(--berry)}
+.swatches{display:flex;gap:8px;margin-top:18px}.swatches span{width:30px;height:30px;border-radius:50%;border:2px solid var(--card)}
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+ol.steps li::before{content:counter(s);width:44px;height:44px;border-radius:50%;background:var(--blush);color:var(--hot);display:grid;place-items:center;font-family:"Cormorant Garamond",serif;font-size:22px;font-weight:600}
+ol.steps h4{margin:0 0 4px;font-weight:500;font-size:17px;color:var(--ink)}
+ol.steps p{margin:0;color:var(--soft)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:38px;padding:0 14px;border-radius:999px;background:var(--card);border:1px solid var(--petal);color:var(--berry);font-size:14px;font-weight:400}
+.chip:hover{border-color:var(--hot)}
+.chip b{width:12px;height:12px;border-radius:50%;display:inline-block}
+.tip{margin-top:22px;padding:16px 20px;border-radius:18px;background:var(--blush);color:var(--ink)}
+.tip strong{font-weight:500;color:var(--hot)}
+@media(max-width:820px){.look{grid-template-columns:1fr}.lcard{position:static}}
+</style>
+<section class="looks band" id="looks"><div class="wrap">
+<div class="head"><div><h2>The looks</h2><p>Pick a look and follow along. My rule for every look: brushes to apply and blend, a damp sponge to make it seamless, and a powder puff to set and sculpt — never fingers. Tap any product to see where to buy it.</p></div></div>
+<div class="tabs" id="tabs" role="tablist" aria-label="Makeup looks"></div>
+<div id="look"></div>
+</div></section>
+
+<style>
+.cat{background:linear-gradient(180deg,var(--blush),var(--bg))}
+.tools{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:22px}
+.tools input[type=search]{flex:1 1 240px;min-height:48px;border-radius:999px;border:1px solid var(--petal);background:var(--card);color:var(--ink);padding:0 20px;font:16px Jost,sans-serif}
+.filters{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.f{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--petal);background:var(--card);color:var(--berry);font-weight:400}
+.f[aria-pressed=true]{background:var(--berry);color:var(--bg);border-color:var(--berry)}
+.toggle{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:var(--berry);font-weight:400}
+.toggle input{width:20px;height:20px;accent-color:#d93d7f}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.p{background:var(--card);border-radius:24px;padding:20px;border:1px solid var(--line);display:flex;flex-direction:column;gap:10px;transition:transform .2s,box-shadow .2s;scroll-margin-top:100px}
+.p:hover{transform:translateY(-3px);box-shadow:0 18px 36px -24px var(--hot)}
+.p.flash{box-shadow:0 0 0 3px var(--hot)}
+.ptop{display:flex;justify-content:space-between;align-items:start;gap:10px}
+.ptop:has(.photo){position:relative}.photo{width:100%;aspect-ratio:1;object-fit:cover;border-radius:18px;display:block}.ptop:has(.photo) .heart{position:absolute;top:10px;right:10px;background:color-mix(in srgb,var(--card) 80%,transparent)}
+.dot{width:54px;height:54px;border-radius:50%;flex:none;box-shadow:inset -6px -8px 14px rgba(0,0,0,.12),inset 6px 6px 12px rgba(255,255,255,.5)}
+.heart{width:44px;height:44px;border-radius:50%;border:1px solid var(--petal);background:transparent;color:var(--hot);font-size:20px;line-height:1}
+.heart[aria-pressed=true]{background:var(--hot);color:#fff;border-color:var(--hot)}
+.brand{font-size:13px;color:var(--soft);letter-spacing:.02em}
+.p h3{font-size:23px;color:var(--ink)}
+.p p{margin:0;font-size:15px;color:var(--soft)}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:13px;padding:3px 10px;border-radius:999px;background:var(--blush);color:var(--berry)}
+.tag.clean{background:var(--hot);color:#fff}
+.buy{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:6px}
+.buy a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--rose);text-decoration:none;font-size:14px;font-weight:400;color:var(--berry)}
+.buy a:hover{background:var(--hot);color:#fff;border-color:var(--hot)}
+.note{font-size:13px;color:var(--soft);margin-top:18px}
+.empty{padding:40px;text-align:center;color:var(--soft);grid-column:1/-1}
+</style>
+<section class="cat band" id="catalog"><div class="wrap">
+<div class="head"><div><h2>The beauty catalog</h2><p>Every product from the looks, in one place. Filter by category, show only clean picks, or save your favorites.</p></div></div>
+<div class="tools">
+<input type="search" id="q" placeholder="Search a product or brand" aria-label="Search the catalog">
+<label class="toggle"><input type="checkbox" id="cleanOnly"> Clean picks only</label>
+</div>
+<div class="filters" id="filters" aria-label="Category"></div>
+<div class="grid" id="grid" style="margin-top:20px"></div>
+<p class="note">Product lineups, shades and prices change — the shop buttons open a live search at each store so you always see what's current.</p>
+</div></section>
+
+<style>
+.clean{background:var(--berry);color:var(--bg)}
+.clean h2,.clean h3{color:var(--bg)}
+.clean .intro{max-width:44em;opacity:.9;margin:12px 0 34px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.col{background:color-mix(in srgb,var(--bg) 10%,transparent);border:1px solid color-mix(in srgb,var(--bg) 25%,transparent);border-radius:24px;padding:24px}
+.col h3{font-size:28px;margin-bottom:12px}
+.col ul{margin:0;padding-left:18px}.col li{margin-bottom:8px}
+.col li b{font-weight:500}
+@media(max-width:860px){.cols{grid-template-columns:1fr}}
+</style>
+<section class="clean band" id="clean"><div class="wrap">
+<h2>Choosing the healthiest options</h2>
+<p class="intro">"Clean" isn't a regulated word, so it can mean different things on different labels. Here's what actually matters for your skin — the pink "Clean pick" tag in the catalog marks brands built around gentle, skin-friendly formulas.</p>
+<div class="cols">
+<div class="col"><h3>Look for</h3><ul>
+<li><b>Mineral SPF</b> — zinc oxide or titanium dioxide, kindest to sensitive skin.</li>
+<li><b>Fragrance-free</b> if your skin gets red, itchy or breaks out easily.</li>
+<li><b>Non-comedogenic</b> bases and primers if you're acne-prone.</li>
+<li><b>Skin-loving extras</b> — hyaluronic acid, ceramides, niacinamide, squalane.</li>
+</ul></div>
+<div class="col"><h3>Go easy on</h3><ul>
+<li><b>Heavy added fragrance</b> in anything that sits on your face all day.</li>
+<li><b>Drying alcohols</b> listed near the top of a toner or setting spray.</li>
+<li><b>Thick layers every day</b> — give your skin lighter, no-makeup days.</li>
+<li><b>Sleeping in makeup</b> — always take it off, even after a long night.</li>
+</ul></div>
+<div class="col"><h3>Keep it fresh</h3><ul>
+<li><b>Mascara and liquid liner:</b> replace about every 3 months.</li>
+<li><b>Sponges and brushes:</b> wash weekly with gentle soap.</li>
+<li><b>Never share</b> eye or lip products.</li>
+<li><b>Patch test</b> anything new on your jaw or inner arm first.</li>
+</ul></div>
+</div>
+</div></section>
+
+<style>
+.faves{background:var(--bg)}
+#favgrid .p{background:var(--blush)}
+</style>
+<section class="faves band" id="faves"><div class="wrap">
+<div class="head"><div><h2>My faves</h2><p>Tap the heart on any product and it lands here — your personal shopping list.</p></div></div>
+<div class="grid" id="favgrid"></div>
+</div></section>
+
+<style>
+footer{background:var(--petal);text-align:center;padding:44px 16px}
+footer .script{font-size:40px;display:block}
+footer p{margin:6px 0 0;color:var(--berry);font-size:14px}
+</style>
+<footer><span class="script">stay pretty in pink</span><p>The Pink Edit · a beauty catalog</p></footer>
+
+<script>
+{
+const S=q=>'https://www.sephora.com/search?keyword='+encodeURIComponent(q),
+U=q=>'https://www.ulta.com/search?search='+encodeURIComponent(q),
+T=q=>'https://www.target.com/s?searchTerm='+encodeURIComponent(q),
+C=q=>'https://credobeauty.com/search?q='+encodeURIComponent(q);
+const shop={S:['Sephora',S],U:['Ulta',U],T:['Target',T],C:['Credo',C]};
+const cats=['All','Prep','Base','Cheeks','Eyes','Lips','Tools'];
+const P=[
+['lrp','La Roche-Posay','Toleriane Double Repair Moisturizer','Prep','#fdf3f5',1,'Fragrance-free moisturizer with ceramides and niacinamide. Calms skin before any look.','UT'],
+['dew','Glow Recipe','Watermelon Glow Niacinamide Dew Drops','Prep','#ffb3c7',0,'A glowy serum that gives the lit-from-within base for dewy makeup.','SU'],
+['grip','Milk Makeup','Hydro Grip Primer','Prep','#f4f8fb',0,'Gel primer that helps a full face of makeup hold all day and night.','SU'],
+['sos','Tower 28','SOS Daily Rescue Facial Spray','Prep','#e8f5f7',1,'A gentle, fragrance-free mist made for sensitive skin. Melts makeup into skin.','SU'],
+['tint','ILIA','Super Serum Skin Tint SPF 40','Base','#e8c2a6',1,'Sheer mineral SPF tint with skincare inside. Your skin, just better.','SC'],
+['revealer','Kosas','Revealer Concealer','Base','#e3b394',1,'Creamy, brightening concealer that never looks cakey.','SU'],
+['fenty','Fenty Beauty','Pro Filt\'r Soft Matte Foundation','Base','#c99474',0,'Full coverage, wide shade range, built to last through a full beat.','SU'],
+['nars','NARS','Radiant Creamy Concealer','Base','#ecc4a6',0,'The classic for brightening under eyes and carving out a full beat.','SU'],
+['bake','Huda Beauty','Easy Bake Loose Powder','Base','#f6e1cf',0,'Silky setting powder for baking under the eyes and locking concealer.','SU'],
+['glowfilter','e.l.f.','Halo Glow Liquid Filter','Base','#f2c9a8',0,'An affordable glow booster — mix into foundation or wear alone.','TU'],
+['softpinch','Rare Beauty','Soft Pinch Liquid Blush','Cheeks','#f06a8f',0,'One tiny dot is enough. The prettiest flushed pink cheek.','S'],
+['beachplease','Tower 28','BeachPlease Lip + Cheek Cream Blush','Cheeks','#f4867e',1,'Sheer, buildable cream for cheeks and lips. Clean and gentle.','SU'],
+['babycheeks','Westman Atelier','Baby Cheeks Blush Stick','Cheeks','#e8738f',1,'Luxurious cream stick that blends like a dream with a brush.','S'],
+['luminizer','RMS Beauty','Living Luminizer','Cheeks','#f9e8de',1,'Dewy, glassy highlight with plant oils — press it on with a small brush.','C'],
+['matchstix','Fenty Beauty','Match Stix Contour Skinstick','Cheeks','#9a6a52',0,'Cream contour stick for sculpting cheekbones, jaw and nose.','SU'],
+['softglam','Anastasia Beverly Hills','Soft Glam Eyeshadow Palette','Eyes','#c98a73',0,'Warm, wearable neutrals — every shade you need for soft glam.','SU'],
+['liner','Stila','Stay All Day Waterproof Liquid Liner','Eyes','#1c1418',0,'A fine felt tip for a sharp wing that doesn\'t budge.','SU'],
+['kohl','Urban Decay','24/7 Glide-On Eye Pencil','Eyes','#231a1e',0,'Soft, smudgeable black pencil — the base of every smoky eye.','SU'],
+['idole','Lancôme','Lash Idôle Lash-Lifting Mascara','Eyes','#2a1d22',0,'Lifted, separated lashes with no clumps.','SU'],
+['skyhigh','Maybelline','Lash Sensational Sky High Mascara','Eyes','#2b2024',0,'A drugstore favorite for long, fluttery lashes.','TU'],
+['limitless','ILIA','Limitless Lash Mascara','Eyes','#3a2a2e',1,'Clean mascara that lengthens without irritating sensitive eyes.','SC'],
+['wispies','Ardell','Wispies Strip Lashes','Eyes','#3b2b2f',0,'Soft, natural-looking falsies that finish a full beat.','TU'],
+['browwiz','Anastasia Beverly Hills','Brow Wiz','Eyes','#7a5a48',0,'Ultra-fine pencil for hair-like brow strokes.','SU'],
+['airbrow','Kosas','Air Brow Tinted Volumizing Gel','Eyes','#8a6a55',1,'Brushes brows up and holds them softly — no crunch.','SU'],
+['gloss','Fenty Beauty','Gloss Bomb Universal Lip Luminizer','Lips','#f2a39a',0,'A shimmery pink-nude gloss that flatters everyone.','SU'],
+['pillowtalk','Charlotte Tilbury','Pillow Talk Lip Cheat Lip Liner','Lips','#c97f82',0,'The iconic pink-nude liner. Line, blur and fill.','SU'],
+['rubywoo','MAC','Retro Matte Lipstick in Ruby Woo','Lips','#b5122e',0,'The classic blue-red matte for a timeless red lip.','U'],
+['lipmask','Laneige','Lip Sleeping Mask','Lips','#f7a9c0',0,'Overnight treatment for soft, smooth lips before any lipstick.','ST'],
+['lipbutter','Summer Fridays','Lip Butter Balm','Lips','#e6a1a5',1,'Cushiony balm with a sheer tint — perfect no-makeup lips.','S'],
+['beautyblender','Beautyblender','The Original Makeup Sponge','Tools','#ff4f9a',0,'Bounce it damp after brushing to even everything out and make it seamless.','SU'],
+['rt','Real Techniques','Miracle Complexion Sponge','Tools','#ff8a5b',0,'A budget-friendly sponge for evening out your makeup after brushing.','TU'],
+['allnighter','Urban Decay','All Nighter Setting Spray','Tools','#e9e1f5',0,'Locks a full beat in place for hours.','SU'],
+['bioderma','Bioderma','Sensibio H2O Micellar Water','Tools','#fbe3ea',1,'Gentle remover for clean-up mistakes and taking it all off at night.','UT'],
+['facebrushes','Real Techniques','Everyday Essentials Brush Set','Tools','#f7b6cb',0,'Foundation, concealer, blush and powder brushes for applying and blending every face product.','TU'],
+['eyebrushes','Real Techniques','Eye Shade + Blend Brush Set','Tools','#e9a2b3',0,'Blending, crease, shader and smudge brushes for every eye look.','TU'],
+['puff','Real Techniques','Miracle Powder Puff','Tools','#ffd6e3',0,'Presses baking and setting powder under the eyes, under the contour and along the jaw.','TU'],
+['lipbrush','Sephora Collection','Pro Lip Brush','Tools','#c0145a',0,'For a sharp, even lip — especially a bold red.','S']
+].map(([id,brand,name,cat,color,clean,why,where])=>({id,brand,name,cat,color,clean:!!clean,why,where:[...where].map(k=>shop[k])}));
+const IMG=Object.fromEntries(P.map(p=>[p.id,p.id]));
+const byId=Object.fromEntries(P.map(p=>[p.id,p]));
+
+const L=[
+{id:'dewy',name:'Dewy',script:'glass-skin glow',time:'20 min',level:'Easy',finish:'Glowy',sw:['#ffb3c7','#f4867e','#f9e8de','#f2a39a'],
+about:'Fresh, juicy, glowing skin that looks wet in the light. Cream products applied with brushes, melted together with a damp sponge, and powder only where you need it.',
+steps:[['Prep the glow','Cleanse, then press a dewy serum in with a damp sponge and let it sink in for a minute.',['dew','beautyblender']],
+['Moisturize','Smooth on a fragrance-free moisturizer with a flat foundation brush so it goes on thin and even.',['lrp','facebrushes']],
+['Sheer base','Buff the skin tint on with the foundation brush in small circles, center of the face outward. Sheer is the point.',['tint','facebrushes']],
+['Spot conceal','Place concealer with a small concealer brush only where you need it, then blend the edges with the same brush.',['revealer','facebrushes']],
+['Cream blush','Stipple blush high on the cheeks with a blush brush and blend up toward the temples.',['beachplease','facebrushes']],
+['Highlight','Place highlight with a small fan or highlight brush on cheekbones, brow bone, tip of the nose and the cupid\'s bow.',['luminizer','facebrushes']],
+['Make it seamless','Bounce a damp beauty sponge over the whole face to melt the base, blush and highlight together with no edges.',['beautyblender']],
+['Set under the eyes','Press a little powder under the eyes with a powder puff so concealer doesn\'t crease. Leave the cheeks glowing.',['bake','puff']],
+['Brushed-up brows','Brush brows up and out with the gel\'s wand for that soft, fluffy look.',['airbrow']],
+['One coat of mascara','Wiggle from the root and stop at one coat to keep it fresh.',['limitless']],
+['Glossy lip','Apply gloss with a lip brush to the center of your lips.',['gloss','lipbrush']],
+['Mist to melt','Spray from arm\'s length to lock in the glow.',['sos']]],
+tip:'Keep your sponge damp, not wet — squeeze it out in a towel until it\'s soft and springy. A damp sponge blends; a soaked one wipes product away.'},
+{id:'fullbeat',name:'Full Beat',script:'camera-ready glam',time:'60 min',level:'Advanced',finish:'Flawless',sw:['#c99474','#c98a73','#1c1418','#c97f82'],
+about:'Full coverage, sculpted, lashes on, nothing out of place. Made for birthdays, events, photos and nights out.',
+steps:[['Prep and grip','Apply moisturizer and grip primer with a flat foundation brush, then let them set for a minute.',['lrp','grip','facebrushes']],
+['Eyes first','Do eyes before foundation so fallout wipes away. Fluffy blending brush for the transition shade in the crease, a smaller crease brush to deepen the outer corner, a flat shader brush to pack shimmer on the lid.',['softglam','eyebrushes']],
+['Wing it','Draw a line from your outer lash toward the tail of your brow, then connect it back to the lash line.',['liner']],
+['Lashes','Mascara first, then trim the strip lash to your eye and place it on your lash line with tweezers.',['idole','wispies']],
+['Foundation','Buff full-coverage foundation in with a dense foundation brush, building where you need it.',['fenty','facebrushes']],
+['Conceal and brighten','Paint an upside-down triangle under each eye, then the center of the forehead and chin, with a concealer brush. Blend the edges with the brush.',['nars','facebrushes']],
+['Sculpt','Draw contour under the cheekbones, along the jaw and down the sides of the nose, then blend it upward with an angled contour brush.',['matchstix','facebrushes']],
+['Make it seamless','Bounce a damp beauty sponge over foundation, concealer and contour to erase every line and melt it all into skin.',['beautyblender']],
+['Bake','With a powder puff, press a thick layer of loose powder under the eyes, under the contour line along the cheekbones and along the jawline. Leave it for five minutes while you do brows.',['bake','puff']],
+['Define brows','Draw tiny hair strokes to fill gaps and sharpen the tail, then brush through with the spoolie.',['browwiz']],
+['Dust off','Sweep the baking powder away with a large fluffy powder brush. Your cheekbones and jaw will look carved out.',['facebrushes']],
+['Blush and glow','Blend blush up into the contour with a blush brush, then highlight on top with a small highlight brush.',['softpinch','luminizer','facebrushes']],
+['Lips','Line with Pillow Talk or lip liner of choice, then fill in with a lip brush using the same liner, and gloss on top.',['pillowtalk','gloss','lipbrush']],
+['Lock it','Two to three mists of setting spray in an X and a T over your face.',['allnighter']]],
+tip:'Powder under the contour is the secret — it cleans up the bottom edge so the cheekbone looks sharper than any contour shade alone.'},
+{id:'softglam',name:'Soft Glam',script:'pretty and polished',time:'40 min',level:'Medium',finish:'Satin',sw:['#e8c2a6','#c98a73','#e8738f','#c97f82'],
+about:'Glam but soft — blended neutral eyes, flushed cheeks and a pink-nude lip. Dressed up without looking heavy.',
+steps:[['Prep','Apply moisturizer and primer with a flat foundation brush so makeup sits smooth.',['lrp','grip','facebrushes']],
+['Blended eyes','Warm matte in the crease with a fluffy blending brush, soft shimmer on the lid with a flat shader brush, the same matte smudged under the lower lashes with a small pencil brush.',['softglam','eyebrushes']],
+['Medium base','Buff a thin layer of foundation in with a foundation brush.',['fenty','facebrushes']],
+['Brighten','Conceal under the eyes with a concealer brush and blend the edges with the brush.',['revealer','facebrushes']],
+['Rosy cheeks','Swipe the blush stick onto a blush brush and blend it onto the apples of your cheeks, up toward your temples.',['babycheeks','facebrushes']],
+['Make it seamless','Bounce a damp beauty sponge over the base and blush so everything melts together.',['beautyblender']],
+['Set and sculpt','Press loose powder under the eyes and just under the blush with a powder puff. Let it sit a few minutes, then sweep it off with a fluffy powder brush.',['bake','puff','facebrushes']],
+['Fluttery lashes','Two coats of lengthening mascara.',['skyhigh']],
+['Brows','Fill gently with light strokes and brush through with the spoolie.',['browwiz']],
+['Pink-nude lip','Line just slightly over your natural lip with Pillow Talk or lip liner of choice, fill in with a lip brush, then a touch of gloss in the center.',['pillowtalk','gloss','lipbrush']]],
+tip:'Keep everything in the same color family — warm browns, rose and pink — so it all looks soft and connected.'},
+{id:'nomakeup',name:'No-Makeup Makeup',script:'you, but better',time:'15 min',level:'Easy',finish:'Natural',sw:['#e8c2a6','#e8738f','#8a6a55','#e6a1a5'],
+about:'Skin that looks like skin, just rested and glowing. The everyday look — and the gentlest one for your skin.',
+steps:[['Skincare base','Smooth on a fragrance-free moisturizer with a flat foundation brush.',['lrp','facebrushes']],
+['Tinted SPF','Buff the skin tint in with the foundation brush. It evens your skin and protects it at the same time.',['tint','facebrushes']],
+['Dot and blend','Place concealer only where you need it with a small concealer brush and blend the edges.',['revealer','facebrushes']],
+['Soft flush','Pick up blush stick on a blush brush and blend it onto the cheeks.',['babycheeks','facebrushes']],
+['Make it seamless','Bounce a damp beauty sponge over everything so you can\'t tell where the makeup starts.',['beautyblender']],
+['Light set','A light press of powder under the eyes with a powder puff — just enough to keep concealer in place.',['bake','puff']],
+['Groomed brows','Tinted brow gel, brushed up.',['airbrow']],
+['Lashes','One coat of clean mascara.',['limitless']],
+['Tinted balm','Apply tinted balm with a lip brush and you\'re done.',['lipbutter','lipbrush']]],
+tip:'Take a little of the blush onto a fluffy eye brush and sweep it over your lids — it makes the whole face look naturally flushed.'},
+{id:'smoky',name:'Smoky Eye',script:'sultry and smoldering',time:'35 min',level:'Medium',finish:'Dramatic',sw:['#231a1e','#c98a73','#ecc4a6','#c97f82'],
+about:'Deep, smudged, smoldering eyes with a quiet nude lip. The perfect night-out look.',
+steps:[['Prime the lids','Brush a thin layer of concealer over the lids with a concealer brush so shadow sticks and stays.',['revealer','facebrushes']],
+['Pencil base','Draw black pencil along the lash line and onto the outer lid. It doesn\'t need to be neat.',['kohl']],
+['Smudge it out','Before it sets, blend the pencil upward with a small dense smudge brush.',['kohl','eyebrushes']],
+['Layer the shadow','Press the darkest shade over the pencil with a flat shader brush, then blend a warm brown above it with a fluffy blending brush so there are no hard edges.',['softglam','eyebrushes']],
+['Lower lash line','Smudge pencil and shadow under the lower lashes with a small pencil brush.',['kohl','softglam','eyebrushes']],
+['Lashes','Two to three coats of mascara, top and bottom.',['idole']],
+['Clean up','Wipe away any fallout with micellar water on a cotton pad, then do your base.',['bioderma']],
+['Base and brighten','Foundation with a foundation brush, concealer with a concealer brush to brighten around the dark eyes.',['fenty','nars','facebrushes']],
+['Make it seamless','Bounce a damp beauty sponge over the base so it melts into skin.',['beautyblender']],
+['Set and sculpt','Bake under the eyes and under the cheekbones with a powder puff, wait a few minutes, then sweep off with a fluffy powder brush.',['bake','puff','facebrushes']],
+['Keep the lip quiet','Pink-nude liner or lip liner of choice, and balm applied with a lip brush. Let the eyes do the talking.',['pillowtalk','lipbutter','lipbrush']]],
+tip:'Start smaller than you think. It\'s easy to add more darkness and hard to take it away.'},
+{id:'redlip',name:'Classic Red Lip',script:'timeless and bold',time:'25 min',level:'Medium',finish:'Classic',sw:['#b5122e','#1c1418','#e8c2a6','#f06a8f'],
+about:'Flawless skin, a fine wing and a perfect red lip. Old Hollywood, always in style.',
+steps:[['Smooth lips','Wear a lip mask the night before, then wipe away any flakes with a soft washcloth in the morning.',['lipmask']],
+['Even base','Foundation with a foundation brush and concealer with a concealer brush. Keep cheeks soft so the lip stands out.',['fenty','revealer','facebrushes']],
+['Hint of blush','A sheer touch of blush with a blush brush so you don\'t look washed out.',['softpinch','facebrushes']],
+['Make it seamless','Bounce a damp beauty sponge over the base and blush.',['beautyblender']],
+['Set','Press powder under the eyes and under the cheekbones with a powder puff, then sweep off with a fluffy powder brush.',['bake','puff','facebrushes']],
+['Fine wing','A thin, clean flick of liner and mascara. Optional, but so classic.',['liner','idole']],
+['Apply the red','Paint it on with a lip brush, starting from the center and working out to sharp edges.',['rubywoo','lipbrush']],
+['Blot and repeat','Press a tissue to your lips, then brush on a second layer. This is what makes it last.',['rubywoo','lipbrush']],
+['Clean the edges','A tiny bit of concealer on a small flat concealer brush around the lip line for crisp, perfect edges.',['nars','facebrushes']]],
+tip:'Blot the inside of your lips with a folded tissue after the second layer so no red ends up on your teeth.'}];
+
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let faves=[];try{faves=JSON.parse(localStorage.getItem('pinkedit-faves')||'[]')}catch(e){}
+const saveF=()=>{try{localStorage.setItem('pinkedit-faves',JSON.stringify(faves))}catch(e){}};
+let cur='dewy';try{cur=localStorage.getItem('pinkedit-look')||'dewy'}catch(e){}
+if(!L.find(l=>l.id===cur))cur='dewy';
+let cat='All';
+
+function chip(id){const p=byId[id];return `<button class="chip" data-go="${p.id}"><b style="background:${p.color}"></b>${esc(p.brand)} ${esc(p.name)}</button>`}
+
+function drawTabs(){$('tabs').innerHTML=L.map(l=>`<button class="tab" role="tab" id="tab-${l.id}" aria-selected="${l.id===cur}" data-look="${l.id}">${l.name}</button>`).join('')}
+function drawLook(){
+const l=L.find(x=>x.id===cur);
+$('look').innerHTML=`<div class="look" role="tabpanel" aria-labelledby="tab-${l.id}">
+<div class="lcard"><h3>${l.name}</h3><span class="script">${l.script}</span><p>${l.about}</p>
+<dl class="meta"><div><dt>Time</dt><dd>${l.time}</dd></div><div><dt>Skill</dt><dd>${l.level}</dd></div><div><dt>Finish</dt><dd>${l.finish}</dd></div></dl>
+<div class="swatches" aria-hidden="true">${l.sw.map(c=>`<span style="background:${c}"></span>`).join('')}</div></div>
+<div><ol class="steps">${l.steps.map(([t,d,ps])=>`<li><div><h4>${t}</h4><p>${d}</p><div class="chips">${ps.map(chip).join('')}</div></div></li>`).join('')}</ol>
+<div class="tip"><strong>Pro tip:</strong> ${l.tip}</div></div></div>`}
+
+function card(p){
+const on=faves.includes(p.id);
+return `<article class="p" id="p-${p.id}">
+<div class="ptop">${IMG[p.id]?`<img class="photo" src="img/${IMG[p.id]}.jpg" alt="${esc(p.name)}" loading="lazy">`:`<span class="dot" style="background:${p.color}" aria-hidden="true"></span>`}<button class="heart" data-fav="${p.id}" aria-pressed="${on}" aria-label="${on?'Remove from':'Save to'} my faves">${on?'♥':'♡'}</button></div>
+<div><div class="brand">${esc(p.brand)}</div><h3>${esc(p.name)}</h3></div>
+<p>${esc(p.why)}</p>
+<div class="tags"><span class="tag">${p.cat}</span>${p.clean?'<span class="tag clean">Clean pick</span>':''}</div>
+<div class="buy">${p.where.map(([n,f])=>`<a href="${f(p.brand+' '+p.name)}" target="_blank" rel="noopener">Shop at ${n}</a>`).join('')}</div>
+</article>`}
+
+function list(){const q=$('q').value.trim().toLowerCase(),c=$('cleanOnly').checked;
+return P.filter(p=>(cat==='All'||p.cat===cat)&&(!c||p.clean)&&(!q||(p.brand+' '+p.name+' '+p.why).toLowerCase().includes(q)))}
+function drawFilters(){$('filters').innerHTML=cats.map(c=>`<button class="f" data-cat="${c}" aria-pressed="${c===cat}">${c}</button>`).join('')}
+function drawGrid(){const r=list();$('grid').innerHTML=r.length?r.map(card).join(''):'<div class="empty">Nothing matches — try another search.</div>'}
+function drawFaves(){const r=faves.map(i=>byId[i]).filter(Boolean);
+$('favgrid').innerHTML=r.length?r.map(p=>card(p).replace(`id="p-${p.id}"`,'')).join(''):'<div class="empty">No faves yet. Tap ♡ on any product in the catalog.</div>'}
+
+document.addEventListener('click',e=>{
+const t=e.target.closest('[data-look],[data-go],[data-cat],[data-fav]');if(!t)return;
+if(t.dataset.look){cur=t.dataset.look;try{localStorage.setItem('pinkedit-look',cur)}catch(e){}drawTabs();drawLook();$('tab-'+cur).focus()}
+else if(t.dataset.cat){cat=t.dataset.cat;drawFilters();drawGrid()}
+else if(t.dataset.fav){const id=t.dataset.fav;faves=faves.includes(id)?faves.filter(x=>x!==id):[...faves,id];saveF();drawGrid();drawFaves()}
+else if(t.dataset.go){const id=t.dataset.go;cat='All';$('q').value='';$('cleanOnly').checked=false;drawFilters();drawGrid();
+const el=$('p-'+id);if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1800)}}
+});
+$('tabs').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const i=L.findIndex(l=>l.id===cur),n=L[(i+(e.key==='ArrowRight'?1:L.length-1))%L.length];cur=n.id;drawTabs();drawLook();$('tab-'+cur).focus()});
+$('q').addEventListener('input',drawGrid);$('cleanOnly').addEventListener('change',drawGrid);
+addEventListener('claude:export',e=>e.detail.setRows('#grid',list().map(p=>({Brand:p.brand,Product:p.name,Category:p.cat,'Clean pick':p.clean?'Yes':'',Why:p.why,'Where to buy':p.where.map(([n,f])=>n+': '+f(p.brand+' '+p.name)).join(' · ')}))));
+drawTabs();drawLook();drawFilters();drawGrid();drawFaves();
+}
+</script>
+</body>
+</html>

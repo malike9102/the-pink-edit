@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Pink Edit</title>
-<meta name="claude:search" content="A pink, elegant beauty website with step-by-step makeup tutorials for looks like dewy skin, a full beat, soft glam, no-makeup makeup, a smoky eye and a classic red lip. Each step names the product to use, and a filterable beauty catalog shows where to buy every product, with gentler clean picks marked. Visitors create a free account to save favorite products and check off steps as they go. Styled like a luxury beauty magazine in every shade of pink.">
+<meta name="claude:search" content="A pink, elegant beauty website with step-by-step makeup tutorials for looks like dewy skin, a full beat, soft glam, no-makeup makeup, a smoky eye and a classic red lip. Each step names the product to use, and a filterable beauty catalog shows where to buy every product, with gentler clean picks marked. Visitors can browse as a guest, or create a free account to save favorite products and check off steps as they go. Styled like a luxury beauty magazine in every shade of pink.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
@@ -206,12 +206,16 @@ ol.steps li.is-done h4{color:var(--soft);text-decoration:line-through;text-decor
 .gcard .btn{width:100%;justify-content:center;margin-top:8px;cursor:pointer}
 .gerr{color:var(--hot);font-size:14px;min-height:20px;margin:6px 0 0}
 .gnote{font-size:13px;color:var(--soft);text-align:center;margin:14px 0 0}
+.guest{display:block;width:100%;margin-top:14px;min-height:46px;border-radius:999px;border:1px solid var(--rose);background:transparent;color:var(--berry);font-weight:400}
+.guest:hover{background:var(--blush)}
+.gwhy{background:var(--blush);color:var(--berry);border-radius:14px;padding:10px 14px;font-size:14px;margin:0 0 16px}.gwhy:empty{display:none}
 </style>
 <div class="gate" id="gate" hidden>
 <form class="gcard" id="gform" novalidate>
 <img src="img/hero.jpg" alt="">
 <h2 id="gtitle">Join The Pink Edit</h2><span class="script">your beauty, saved</span>
 <p>Create a free account to save your favorite products and check off steps as you learn each look.</p>
+<p class="gwhy" id="gwhy"></p>
 <div class="gtabs"><button type="button" id="gsignup" aria-pressed="true">Create account</button><button type="button" id="glogin" aria-pressed="false">Sign in</button></div>
 <label id="gnamewrap">Your name<input id="gname" autocomplete="name" maxlength="60"></label>
 <label>Email<input id="gemail" type="email" autocomplete="email" required></label>
@@ -219,6 +223,7 @@ ol.steps li.is-done h4{color:var(--soft);text-decoration:line-through;text-decor
 <button class="btn" id="gsubmit" type="submit">Create my account</button>
 <p class="gerr" id="gerr" role="alert"></p>
 <p class="gnote">Always free. No credit card, ever.</p>
+<button type="button" class="guest" id="gguest">Browse as a guest</button>
 </form>
 </div>
 
@@ -402,18 +407,18 @@ return P.filter(p=>(cat==='All'||p.cat===cat)&&(!c||p.clean)&&(!q||(p.brand+' '+
 function drawFilters(){$('filters').innerHTML=cats.map(c=>`<button class="f" data-cat="${c}" aria-pressed="${c===cat}">${c}</button>`).join('')}
 function drawGrid(){const r=list();$('grid').innerHTML=r.length?r.map(card).join(''):'<div class="empty">Nothing matches — try another search.</div>'}
 function drawFaves(){const r=faves.map(i=>byId[i]).filter(Boolean);
-$('favgrid').innerHTML=r.length?r.map(p=>card(p).replace(`id="p-${p.id}"`,'')).join(''):'<div class="empty">No faves yet. Tap ♡ on any product in the catalog.</div>'}
+$('favgrid').innerHTML=r.length?r.map(p=>card(p).replace(`id="p-${p.id}"`,'')).join(''):(mode==='guest'?'<div class="empty">Create a free account to save your faves here.</div>':'<div class="empty">No faves yet. Tap ♡ on any product in the catalog.</div>')}
 
 document.addEventListener('click',e=>{
 const t=e.target.closest('[data-look],[data-go],[data-cat],[data-fav]');if(!t)return;
 if(t.dataset.look){cur=t.dataset.look;try{localStorage.setItem('pinkedit-look',cur)}catch(e){}drawTabs();drawLook();$('tab-'+cur).focus()}
 else if(t.dataset.cat){cat=t.dataset.cat;drawFilters();drawGrid()}
-else if(t.dataset.fav){const id=t.dataset.fav;faves=faves.includes(id)?faves.filter(x=>x!==id):[...faves,id];saveF();drawGrid();drawFaves()}
+else if(t.dataset.fav){if(mode==='guest'){askAccount('Create a free account to save your favorites.');return}const id=t.dataset.fav;faves=faves.includes(id)?faves.filter(x=>x!==id):[...faves,id];saveF();drawGrid();drawFaves()}
 else if(t.dataset.go){const id=t.dataset.go;cat='All';$('q').value='';$('cleanOnly').checked=false;drawFilters();drawGrid();
 const el=$('p-'+id);if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1800)}}
 });
 $('tabs').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const i=L.findIndex(l=>l.id===cur),n=L[(i+(e.key==='ArrowRight'?1:L.length-1))%L.length];cur=n.id;drawTabs();drawLook();$('tab-'+cur).focus()});
-$('look').addEventListener('change',e=>{const s=e.target.dataset.step;if(s==null)return;const i=+s,a=new Set(done[cur]||[]);e.target.checked?a.add(i):a.delete(i);done[cur]=[...a].sort((x,y)=>x-y);saveF();drawLook()});
+$('look').addEventListener('change',e=>{const s=e.target.dataset.step;if(s==null)return;if(mode==='guest'){e.target.checked=false;askAccount('Create a free account to keep track of your progress.');return}const i=+s,a=new Set(done[cur]||[]);e.target.checked?a.add(i):a.delete(i);done[cur]=[...a].sort((x,y)=>x-y);saveF();drawLook()});
 $('q').addEventListener('input',drawGrid);$('cleanOnly').addEventListener('change',drawGrid);
 addEventListener('claude:export',e=>e.detail.setRows('#grid',list().map(p=>({Brand:p.brand,Product:p.name,Category:p.cat,'Clean pick':p.clean?'Yes':'',Why:p.why,'Where to buy':p.where.map(([n,f])=>n+': '+f(p.brand+' '+p.name)).join(' · ')}))));
 drawTabs();drawLook();drawFilters();drawGrid();drawFaves();
@@ -422,16 +427,25 @@ let signup=true;
 function setTab(s){signup=s;$('gsignup').setAttribute('aria-pressed',s);$('glogin').setAttribute('aria-pressed',!s);$('gnamewrap').hidden=!s;
 $('gtitle').textContent=s?'Join The Pink Edit':'Welcome back';$('gsubmit').textContent=s?'Create my account':'Sign in';$('gpass').autocomplete=s?'new-password':'current-password';$('gerr').textContent=''}
 $('gsignup').addEventListener('click',()=>setTab(true));$('glogin').addEventListener('click',()=>setTab(false));
-function drawAcct(){$('acct').innerHTML=user?`<span>Hi, <b>${esc(user.name)}</b></span><button type="button" id="signout">Sign out</button>`:'';
+function showGate(msg){$('gwhy').textContent=msg||'';$('gate').hidden=false;document.body.style.overflow='hidden'}
+function hideGate(){$('gate').hidden=true;document.body.style.overflow=''}
+function askAccount(msg){setTab(true);showGate(msg)}
+function drawAcct(){
+if(mode==='guest'){$('acct').innerHTML='<span>Browsing as a guest</span><button type="button" id="signin">Sign in or join</button>';$('signin').addEventListener('click',()=>{setTab(false);showGate('')});return}
+$('acct').innerHTML=user?`<span>Hi, <b>${esc(user.name)}</b></span><button type="button" id="signout">Sign out</button>`:'';
 if(user)$('signout').addEventListener('click',async()=>{await fetch('/api/auth',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'logout'})}).catch(()=>{});location.reload()})}
 async function loadData(){const r=await fetch('/api/data');if(!r.ok)return;const d=await r.json();faves=d.faves||[];done=d.done||{};if(d.look&&L.find(x=>x.id===d.look))cur=d.look;drawTabs();drawLook();drawGrid();drawFaves()}
-function enter(u){user=u;mode='cloud';$('gate').hidden=true;document.body.style.overflow='';drawAcct();loadData()}
+function enter(u){user=u;mode='cloud';hideGate();try{localStorage.removeItem('pinkedit-guest')}catch(e){}drawAcct();loadData()}
+function guest(){mode='guest';user=null;faves=[];done={};try{localStorage.setItem('pinkedit-guest','1')}catch(e){}hideGate();drawAcct();drawLook();drawGrid();drawFaves()}
+$('gguest').addEventListener('click',guest);
+$('gate').addEventListener('click',e=>{if(e.target.id==='gate'&&mode==='guest')hideGate()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&mode==='guest'&&!$('gate').hidden)hideGate()});
 $('gform').addEventListener('submit',async e=>{e.preventDefault();const b=$('gsubmit');b.disabled=true;$('gerr').textContent='';
 try{const r=await fetch('/api/auth',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:signup?'signup':'login',name:$('gname').value,email:$('gemail').value,password:$('gpass').value})});
 const j=await r.json().catch(()=>({}));if(r.ok){$('gpass').value='';enter(j)}else $('gerr').textContent=j.error||'Something went wrong. Please try again.'}
 catch(err){$('gerr').textContent='Can\'t reach the server. Check your connection and try again.'}b.disabled=false});
 (async()=>{try{const r=await fetch('/api/auth',{headers:{Accept:'application/json'}});
-if(r.status===401){$('gate').hidden=false;document.body.style.overflow='hidden';return}
+if(r.status===401){let g=false;try{g=localStorage.getItem('pinkedit-guest')==='1'}catch(e){}if(g)guest();else showGate('');return}
 if(r.ok&&(r.headers.get('content-type')||'').includes('json')){enter(await r.json());return}}catch(e){}
 mode='local'})();
 }

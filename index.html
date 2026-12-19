@@ -423,7 +423,7 @@ function drawFaves(){const r=faves.map(i=>byId[i]).filter(Boolean);
 $('favgrid').innerHTML=r.length?r.map(p=>card(p).replace(`id="p-${p.id}"`,'')).join(''):(mode==='guest'?'<div class="empty">Create a free account to save your faves here.</div>':'<div class="empty">No faves yet. Tap ♡ on any product in the catalog.</div>')}
 
 document.addEventListener('click',e=>{
-const vp=e.target.closest('[data-vid]');if(vp){const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+vp.dataset.vid+'?autoplay=1&rel=0';f.title='Video tutorial';f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;vp.replaceWith(f);return}
+const vp=e.target.closest('[data-vid]');if(vp){const f=document.createElement('iframe');f.src='https://www.youtube.com/embed/'+vp.dataset.vid+'?autoplay=1&rel=0&playsinline=1';f.title='Video tutorial';f.referrerPolicy='strict-origin-when-cross-origin';f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen';f.allowFullscreen=true;vp.replaceWith(f);return}
 const t=e.target.closest('[data-look],[data-go],[data-cat],[data-fav]');if(!t)return;
 if(t.dataset.look){cur=t.dataset.look;try{localStorage.setItem('pinkedit-look',cur)}catch(e){}drawTabs();drawLook();$('tab-'+cur).focus()}
 else if(t.dataset.cat){cat=t.dataset.cat;drawFilters();drawGrid()}
